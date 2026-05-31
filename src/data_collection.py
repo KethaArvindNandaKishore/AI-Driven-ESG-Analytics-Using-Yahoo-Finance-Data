@@ -1,44 +1,39 @@
 import yfinance as yf
 import pandas as pd
-import os
 
 
-def collect_company_data(tickers):
-    data = []
+def get_company_data(tickers):
+    all_data = []
 
     for ticker in tickers:
         stock = yf.Ticker(ticker)
-        info = stock.info
 
-        company_data = {
-            "ticker": ticker,
-            "company_name": info.get("longName"),
-            "sector": info.get("sector"),
-            "industry": info.get("industry"),
-            "market_cap": info.get("marketCap"),
-            "revenue_growth": info.get("revenueGrowth"),
-            "profit_margins": info.get("profitMargins"),
-            "debt_to_equity": info.get("debtToEquity"),
-            "return_on_equity": info.get("returnOnEquity"),
-            "beta": info.get("beta"),
-            "current_price": info.get("currentPrice")
-        }
+        try:
+            info = stock.info
+            hist = stock.history(period="1y")
 
-        data.append(company_data)
+            if hist.empty:
+                continue
 
-    return pd.DataFrame(data)
+            start_price = hist["Close"].iloc[0]
+            end_price = hist["Close"].iloc[-1]
+            stock_return = ((end_price - start_price) / start_price) * 100
 
+            data = {
+                "Ticker": ticker,
+                "Company": info.get("longName", ticker),
+                "Sector": info.get("sector", "Unknown"),
+                "MarketCap": info.get("marketCap", None),
+                "Revenue": info.get("totalRevenue", None),
+                "ProfitMargin": info.get("profitMargins", None),
+                "DebtToEquity": info.get("debtToEquity", None),
+                "Beta": info.get("beta", None),
+                "StockReturn": stock_return,
+            }
 
-def save_raw_data(df, path="data/raw/company_data.csv"):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    df.to_csv(path, index=False)
-    print(f"Raw data saved to {path}")
+            all_data.append(data)
 
+        except Exception as e:
+            print(f"Error collecting data for {ticker}: {e}")
 
-if __name__ == "__main__":
-    tickers = ["AAPL", "MSFT", "GOOGL", "TSLA", "NVDA"]
-
-    df = collect_company_data(tickers)
-    save_raw_data(df)
-
-    print(df)
+    return pd.DataFrame(all_data)
