@@ -1,0 +1,6 @@
+ticker,company_name,sector,industry,market_cap,revenue_growth,profit_margins,debt_to_equity,return_on_equity,beta,current_price
+AAPL,Apple Inc.,Technology,Consumer Electronics,4583336181760,0.166,0.27152002,79.548,1.4147099,1.065,312.06
+MSFT,Microsoft Corporation,Technology,Software - Infrastructure,3344578379776,0.183,0.39341998,30.271,0.34013999,1.093,450.24
+GOOGL,Alphabet Inc.,Communication Services,Internet Content & Information,4607987679232,0.218,0.37919,20.026,0.38884997,1.267,380.34
+TSLA,"Tesla, Inc.",Consumer Cyclical,Auto Manufacturers,1636706942976,0.158,0.03946,18.738,0.04901,1.793,435.79
+NVDA,NVIDIA Corporation,Technology,Semiconductors,5114022068224,0.852,0.62966,6.555,1.14288,2.244,211.14
